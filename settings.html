@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>桌寵設定</title>
+<link rel="stylesheet" href="settings.css">
+</head>
+<body>
+<div class="shell">
+  <nav id="nav">
+    <h1>桌寵</h1>
+    <button data-go="look" class="on">外觀</button>
+    <button data-go="media" data-mode="image">動作素材</button>
+    <button data-go="l2d" data-mode="live2d">Live2D</button>
+    <button data-go="act">互動</button>
+    <button data-go="keys">按鍵規則</button>
+    <button data-go="sys">系統</button>
+  </nav>
+
+  <main>
+    <section data-sec="look">
+      <h2>外觀</h2>
+      <div class="row"><div class="lab">顯示方式<small>用自己的圖片 / GIF，或載入 Live2D 模型</small></div>
+        <div class="seg" data-k="mode" data-seg><button data-v="image">圖片 / GIF</button><button data-v="live2d">Live2D</button></div></div>
+      <div class="row"><div class="lab">大小<small>在寵物身上滾動滑鼠滾輪也能縮放</small></div>
+        <div class="ctl"><input type="range" data-k="size" min="80" max="700" step="10"><output data-v="size"></output></div></div>
+      <div class="row"><div class="lab">透明度</div>
+        <div class="ctl"><input type="range" data-k="opacity" min="20" max="100" step="5"><output data-v="opacity"></output></div></div>
+      <div class="row" data-mode="image"><div class="lab">水平翻轉<small>整張圖左右鏡像</small></div>
+        <label class="tg"><input type="checkbox" data-k="flip"><i></i></label></div>
+      <div class="row" data-mode="image"><div class="lab">原圖朝向<small>決定走路、面向滑鼠時什麼時候要翻面</small></div>
+        <select data-k="facing"><option value="right">面向右邊</option><option value="left">面向左邊</option></select></div>
+    </section>
+
+    <section data-sec="media" hidden>
+      <h2>動作素材</h2>
+      <p class="note">只放一張「待機」圖就能動：其他狀態沒有素材時，會自動用彈跳、搖擺、呼吸等動畫代替。要更細緻就替每個狀態放 GIF / PNG / WebP。點擊用的 GIF 會剛好播完一次。</p>
+      <div id="mediaRows"></div>
+    </section>
+
+    <section data-sec="l2d" hidden>
+      <h2>Live2D</h2>
+      <div class="row"><div class="lab">模型<small id="modelName">尚未選擇</small></div>
+        <button id="pickModel" class="pri">選擇 .model3.json</button></div>
+      <p id="l2dMsg" class="msg"></p>
+      <div class="row"><div class="lab">模型縮放</div>
+        <div class="ctl"><input type="range" data-k="live2d.scale" min="0.3" max="3" step="0.05"><output data-v="live2d.scale"></output></div></div>
+      <div class="row"><div class="lab">左右位移</div>
+        <div class="ctl"><input type="range" data-k="live2d.offsetX" min="-200" max="200" step="5"><output data-v="live2d.offsetX"></output></div></div>
+      <div class="row"><div class="lab">上下位移</div>
+        <div class="ctl"><input type="range" data-k="live2d.offsetY" min="-200" max="200" step="5"><output data-v="live2d.offsetY"></output></div></div>
+      <div class="row"><div class="lab">播放模型語音<small>有些模型的動作附帶聲音</small></div>
+        <label class="tg"><input type="checkbox" data-k="live2d.sound"><i></i></label></div>
+      <h3>事件對應</h3>
+      <p class="hint">每個事件可以指定要播的動作組和表情；留空的動作會自動從模型裡挑最接近的。</p>
+      <div id="l2dMap"></div>
+    </section>
+
+    <section data-sec="act" hidden>
+      <h2>互動</h2>
+      <div class="row"><div class="lab">跟隨滑鼠<small>擺動：身體傾斜、眼睛 / 頭轉向；追著跑：會走向游標</small></div>
+        <select data-k="follow"><option value="none">不跟隨</option><option value="sway">隨滑鼠擺動</option><option value="face">面向滑鼠</option><option value="chase">追著滑鼠跑</option></select></div>
+      <div class="row"><div class="lab">移動速度<small>追逐與隨機走動</small></div>
+        <div class="ctl"><input type="range" data-k="speed" min="1" max="10" step="1"><output data-v="speed"></output></div></div>
+      <div class="row"><div class="lab">按鍵反應<small>敲鍵盤時動起來（全域，在任何程式裡都有效）</small></div>
+        <label class="tg"><input type="checkbox" data-k="keyReact"><i></i></label></div>
+      <p id="hookWarn" class="note warn" hidden>目前抓不到全域按鍵：macOS 請到「系統設定 → 隱私權與安全性 → 輔助使用」允許本程式後重開。</p>
+      <div class="row"><div class="lab">隨機走動<small>在工作列上方左右散步</small></div>
+        <label class="tg"><input type="checkbox" data-k="wander"><i></i></label></div>
+      <div class="row"><div class="lab">掉到工作列上<small>放開後受重力落下，追逐時只左右移動</small></div>
+        <label class="tg"><input type="checkbox" data-k="gravity"><i></i></label></div>
+      <div class="row"><div class="lab">閒置後睡覺<small>滑鼠和鍵盤都沒動多久之後</small></div>
+        <select data-k="sleepAfter" data-num><option value="0">不睡覺</option><option value="1">1 分鐘</option><option value="3">3 分鐘</option><option value="5">5 分鐘</option><option value="10">10 分鐘</option><option value="30">30 分鐘</option></select></div>
+      <div class="row"><div class="lab">說話氣泡</div>
+        <label class="tg"><input type="checkbox" data-k="bubbles"><i></i></label></div>
+      <div class="row col"><div class="lab">自訂台詞<small>一行一句，點擊和閒聊時隨機說；留空就用內建台詞</small></div>
+        <textarea data-k="lines" data-lines rows="4" placeholder="例如：&#10;主人今天也辛苦了&#10;再五分鐘就下班！"></textarea></div>
+      <div class="row"><div class="lab">定時提醒<small>每隔一段時間跳出氣泡</small></div>
+        <select data-k="remindEvery" data-num><option value="0">關閉</option><option value="20">每 20 分鐘</option><option value="30">每 30 分鐘</option><option value="45">每 45 分鐘</option><option value="60">每 60 分鐘</option><option value="90">每 90 分鐘</option></select></div>
+      <div class="row"><div class="lab">提醒內容</div>
+        <input type="text" data-k="remindText" maxlength="40"></div>
+    </section>
+
+    <section data-sec="keys" hidden>
+      <h2>按鍵規則</h2>
+      <p class="hint">讓特定按鍵觸發專屬動作，例如按空白鍵就跳一下。沒有規則的按鍵走「互動」裡的一般按鍵反應。</p>
+      <p id="hookWarn2" class="note warn" hidden>目前抓不到全域按鍵，按鍵規則無法使用。</p>
+      <button id="addRule" class="pri">新增按鍵規則</button>
+      <div id="rules"></div>
+    </section>
+
+    <section data-sec="sys" hidden>
+      <h2>系統</h2>
+      <div class="row"><div class="lab">永遠置頂</div><label class="tg"><input type="checkbox" data-k="alwaysOnTop"><i></i></label></div>
+      <div class="row"><div class="lab">滑鼠穿透（純裝飾）<small>完全點不到寵物；要關閉請從系統匣圖示的選單</small></div>
+        <label class="tg"><input type="checkbox" data-k="clickThrough"><i></i></label></div>
+      <div class="row"><div class="lab">只有點到角色才有反應<small>透明的地方會讓滑鼠穿過去；若點擊異常可關掉</small></div>
+        <label class="tg"><input type="checkbox" data-k="pixelHit"><i></i></label></div>
+      <div class="row"><div class="lab">開機自動啟動<small>打包成安裝檔後才會正確運作</small></div>
+        <label class="tg"><input type="checkbox" data-k="autoStart"><i></i></label></div>
+      <div class="row"><div class="lab">動畫流暢度<small>Live2D 較吃效能，筆電可選省電</small></div>
+        <select data-k="fps" data-num><option value="60">流暢（60 fps）</option><option value="30">省電（30 fps）</option></select></div>
+      <div class="row"><div class="lab">貼地微調<small>素材底部有留白時，用來讓腳貼齊工作列（px，負數往上）</small></div>
+        <input type="number" data-k="groundOffset" min="-200" max="200" step="1" class="num"></div>
+      <div class="row"><div class="lab">位置與資料</div>
+        <div class="ctl"><button id="resetPos">重設位置</button><button id="openData">開啟資料夾</button></div></div>
+    </section>
+  </main>
+</div>
+<script src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+{
+  "name": "desktop-pet",
+  "version": "1.0.0",
+  "description": "桌寵 - 可自訂圖片 / GIF / Live2D 的桌面寵物",
+  "main": "main/main.js",
+  "scripts": {
+    "postinstall": "node scripts/vendor.js",
+    "start": "electron .",
+    "dist": "electron-builder --publish never",
+    "predist": "node scripts/vendor.js"
+  },
+  "dependencies": {
+    "uiohook-napi": "^1.5.5"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "pixi.js": "6.5.10",
+    "pixi-live2d-display": "0.4.0"
+  },
+  "author": "DeskPet",
+  "license": "MIT",
+  "build": {
+    "appId": "com.deskpet.app",
+    "productName": "DeskPet",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main/**/*",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json",
+      "!renderer/vendor/live2dcubismcore.min.js"
+    ],
+    "asarUnpack": [
+      "node_modules/uiohook-napi/**"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "桌寵",
+      "artifactName": "DeskPet-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "DeskPet-Portable-${version}.${ext}"
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.entertainment",
+      "target": "dmg"
+    },
+    "dmg": {
+      "artifactName": "DeskPet-${version}-mac-${arch}.${ext}"
+    },
+    "npmRebuild": false
+  }
+}

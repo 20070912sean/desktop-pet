@@ -1,0 +1,24 @@
+name: Build Windows app
+
+on:
+  workflow_dispatch:        # 到 Actions 頁面按 Run workflow 手動打包
+  push:
+    tags: ['v*']            # 推送 v1.0.0 這類 tag 也會自動打包
+
+jobs:
+  build:
+    runs-on: windows-latest   # 想要 Mac 版：改成 macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx electron-builder --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DeskPet
+          path: |
+            dist/*.exe
+            dist/*.dmg
+          if-no-files-found: error

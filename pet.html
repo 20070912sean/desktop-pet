@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>桌寵</title>
+<link rel="stylesheet" href="pet.css">
+</head>
+<body>
+<div id="stage" data-state="idle">
+  <div id="bubble"></div>
+  <div id="look">
+    <div id="sprite" class="s-idle">
+      <!-- 內建預設寵物（沒有自訂素材時顯示）：眼睛會跟著滑鼠，各狀態有不同表情 -->
+      <svg id="builtin" viewBox="0 0 200 200" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+        <g class="tail">
+          <path d="M156 160 C192 158 196 116 176 100" fill="none" stroke="#3d2f3f" stroke-width="17" stroke-linecap="round"/>
+          <path d="M156 160 C192 158 196 116 176 100" fill="none" stroke="#ffd9b8" stroke-width="9" stroke-linecap="round"/>
+        </g>
+        <path d="M42 96 L50 32 L96 66 Z" fill="#ffd9b8" stroke="#3d2f3f" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M158 96 L150 32 L104 66 Z" fill="#ffd9b8" stroke="#3d2f3f" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M55 76 L57 49 L80 65 Z" fill="#ff9fb5"/>
+        <path d="M145 76 L143 49 L120 65 Z" fill="#ff9fb5"/>
+        <ellipse cx="100" cy="132" rx="72" ry="60" fill="#ffd9b8" stroke="#3d2f3f" stroke-width="5"/>
+        <ellipse cx="64" cy="142" rx="11" ry="7" fill="#ff9fb5" opacity=".75"/>
+        <ellipse cx="136" cy="142" rx="11" ry="7" fill="#ff9fb5" opacity=".75"/>
+        <g id="eyes">
+          <g class="eye-open">
+            <circle cx="74" cy="124" r="9" fill="#3d2f3f"/><circle cx="71" cy="121" r="3" fill="#fff"/>
+            <circle cx="126" cy="124" r="9" fill="#3d2f3f"/><circle cx="123" cy="121" r="3" fill="#fff"/>
+          </g>
+        </g>
+        <g class="eye-happy" fill="none" stroke="#3d2f3f" stroke-width="5" stroke-linecap="round">
+          <path d="M64 128 q10 -14 20 0"/><path d="M116 128 q10 -14 20 0"/>
+        </g>
+        <g class="eye-sleep" fill="none" stroke="#3d2f3f" stroke-width="5" stroke-linecap="round">
+          <path d="M64 124 q10 9 20 0"/><path d="M116 124 q10 9 20 0"/>
+        </g>
+        <path class="mouth-smile" d="M91 142 q4.5 7 9 0 q4.5 7 9 0" fill="none" stroke="#3d2f3f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse class="mouth-o" cx="100" cy="146" rx="5" ry="6.5" fill="#3d2f3f"/>
+        <ellipse id="pawL" class="paw" cx="70" cy="187" rx="16" ry="10" fill="#ffd9b8" stroke="#3d2f3f" stroke-width="4"/>
+        <ellipse id="pawR" class="paw" cx="130" cy="187" rx="16" ry="10" fill="#ffd9b8" stroke="#3d2f3f" stroke-width="4"/>
+      </svg>
+      <img id="img" alt="" draggable="false">
+    </div>
+    <div id="zzz">Z z z</div>
+  </div>
+  <canvas id="live2d"></canvas>
+</div>
+<script src="pet.js"></script>
+</body>
+</html>

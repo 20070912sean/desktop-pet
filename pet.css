@@ -1,0 +1,63 @@
+:root { --size: 280px; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; user-select: none; -webkit-user-select: none; }
+body { cursor: grab; font-family: "Microsoft JhengHei UI", "PingFang TC", "Noto Sans TC", system-ui, sans-serif; }
+body.dragging { cursor: grabbing; }
+#stage { position: absolute; inset: 0; }
+
+#look { position: absolute; left: 50%; bottom: 0; width: var(--size); height: var(--size); margin-left: calc(var(--size) / -2); transform-origin: 50% 100%; will-change: transform; }
+#sprite { position: absolute; inset: 0; transform-origin: 50% 100%; }
+#builtin, #img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#img { display: none; object-fit: contain; object-position: 50% 100%; pointer-events: none; -webkit-user-drag: none; }
+#live2d { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: none; }
+body.l2d #look { display: none; }
+body.l2d #live2d { display: block; }
+
+/* 沒有專屬素材的狀態：用程式動畫補上 */
+.s-idle, .s-hover { animation: breathe 3.4s ease-in-out infinite; }
+.s-click, .s-rule { animation: squish .55s cubic-bezier(.3, 1.5, .5, 1); }
+.s-key  { animation: tapA .16s ease-out; }
+.s-key2 { animation: tapB .16s ease-out; }
+.s-drag { animation: wiggle .36s ease-in-out infinite; }
+.s-walk { animation: waddle .46s ease-in-out infinite; }
+.s-sleep { animation: sleepy 3.8s ease-in-out infinite; filter: brightness(.86) saturate(.85); }
+@keyframes breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.018, .982); } }
+@keyframes squish { 0% { transform: scale(1); } 25% { transform: scale(1.18, .78); } 55% { transform: scale(.92, 1.14) translateY(-14px); } 100% { transform: scale(1); } }
+@keyframes tapA { 0% { transform: translateY(0); } 40% { transform: translateY(5px) scale(1.03, .96); } 100% { transform: translateY(0); } }
+@keyframes tapB { 0% { transform: translateY(0); } 40% { transform: translateY(5px) scale(1.03, .96); } 100% { transform: translateY(0); } }
+@keyframes wiggle { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes waddle { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-6px); } }
+@keyframes sleepy { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.03, .97); } }
+
+/* 內建寵物的表情 */
+#builtin .eye-happy, #builtin .eye-sleep, #builtin .mouth-o { display: none; }
+#eyes { transition: transform .1s ease-out; }
+#builtin .paw { transition: transform .08s ease-out; }
+#stage[data-state="hover"] #builtin .eye-open,
+#stage[data-state="click"] #builtin .eye-open,
+#stage[data-state="rule"] #builtin .eye-open,
+#stage[data-state="sleep"] #builtin .eye-open { display: none; }
+#stage[data-state="hover"] #builtin .eye-happy,
+#stage[data-state="click"] #builtin .eye-happy,
+#stage[data-state="rule"] #builtin .eye-happy { display: inline; }
+#stage[data-state="sleep"] #builtin .eye-sleep { display: inline; }
+#stage[data-state="drag"] #builtin .mouth-smile { display: none; }
+#stage[data-state="drag"] #builtin .mouth-o { display: inline; }
+#stage[data-state="key"] #pawL { transform: translateY(-10px); }
+#stage[data-state="key2"] #pawR { transform: translateY(-10px); }
+
+#zzz { position: absolute; right: 6%; top: 2%; font-weight: 800; font-size: calc(var(--size) * .09); color: #6b6788; opacity: 0; letter-spacing: .12em; pointer-events: none; }
+#stage[data-state="sleep"] #zzz { opacity: 1; animation: zzz 2.4s ease-in-out infinite; }
+@keyframes zzz { 0%, 100% { transform: translateY(0); opacity: .35; } 50% { transform: translateY(-10px); opacity: 1; } }
+
+/* 對話氣泡 */
+#bubble {
+  position: absolute; left: 50%; bottom: calc(var(--size) + 10px); width: max-content; max-width: 200px;
+  padding: 6px 12px; background: #fff; color: #2b2447; border: 2.5px solid #2b2447; border-radius: 14px;
+  font: 600 13px/1.4 "Microsoft JhengHei UI", "PingFang TC", "Noto Sans TC", system-ui, sans-serif; text-align: center;
+  box-shadow: 3px 3px 0 #2b2447; pointer-events: none; z-index: 5;
+  opacity: 0; transform: translate(-50%, 6px) scale(.94); transition: opacity .18s, transform .18s;
+}
+#bubble.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+#bubble::after { content: ""; position: absolute; left: 50%; bottom: -9px; margin-left: -7px; width: 12px; height: 12px; background: #fff; border-right: 2.5px solid #2b2447; border-bottom: 2.5px solid #2b2447; transform: rotate(45deg); }
+@media (prefers-reduced-motion: reduce) { #sprite, #zzz { animation: none !important; } }
